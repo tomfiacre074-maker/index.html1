@@ -1,0 +1,1202 @@
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom Authentique 74 - Expert en Abonnements IPTV & Applications Premium</title>
+    <style>
+        /* Style général */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0f172a;
+            color: #f1f5f9;
+            line-height: 1.6;
+            background-image: linear-gradient(to bottom, #0f172a, #1e293b);
+            display: flex;
+            min-height: 100vh;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Menu latéral */
+        .sidebar {
+            width: 250px;
+            background-color: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2rem 1rem;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            z-index: 1000;
+            border-right: 2px solid #3b82f6;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+            overflow-y: auto;
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            line-height: 1.2;
+        }
+        
+        .logo-subtitle {
+            font-size: 0.7rem;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+        
+        .sidebar nav ul {
+            list-style: none;
+        }
+        
+        .sidebar nav li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .sidebar nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar nav a:hover, .sidebar nav a.active {
+            background-color: #3b82f6;
+            color: white;
+        }
+        
+        .nav-icon {
+            font-size: 1.2rem;
+        }
+        
+        /* Contenu principal */
+        .main-content {
+            flex: 1;
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 0;
+        }
+        
+        /* En-tête (maintenant fixe en haut) */
+        .main-header {
+            background-color: rgba(30, 41, 59, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 999;
+            border-bottom: 1px solid #334155;
+            text-align: center;
+        }
+        
+        .header-contact {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        
+        .contact-cta {
+            background: linear-gradient(90deg, #25D366, #128C7E);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .contact-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.4);
+        }
+        
+        /* Bannière principale */
+        .hero {
+            text-align: center;
+            padding: 5rem 1rem;
+            background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.2rem;
+            background: linear-gradient(90deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .hero-tagline {
+            font-size: 1.3rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .highlight {
+            color: #60a5fa;
+            font-weight: 700;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn-whatsapp {
+            background: linear-gradient(90deg, #25D366, #128C7E);
+            margin-left: 15px;
+        }
+        
+        /* Section services */
+        .services {
+            padding: 4rem 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3.5rem;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 0.8rem;
+            color: #f1f5f9;
+        }
+        
+        .section-title p {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .service-card {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid #334155;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: #3b82f6;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #f1f5f9;
+        }
+        
+        .service-card p {
+            color: #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+        
+        /* Section tarifs IPTV */
+        .pricing {
+            padding: 4rem 0;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 20px;
+            margin: 3rem auto;
+            max-width: 1100px;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.8rem;
+            margin-top: 3rem;
+        }
+        
+        .pricing-card {
+            background: linear-gradient(145deg, #1e293b, #0f172a);
+            border-radius: 12px;
+            padding: 2.2rem 1.5rem;
+            text-align: center;
+            border: 1px solid #334155;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-8px);
+            border-color: #3b82f6;
+            box-shadow: 0 15px 30px rgba(59, 130, 246, 0.2);
+        }
+        
+        .pricing-card.popular {
+            border-color: #8b5cf6;
+            transform: scale(1.05);
+        }
+        
+        .pricing-card.popular::before {
+            content: 'POPULAIRE';
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+            color: white;
+            padding: 6px 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border-bottom-left-radius: 8px;
+        }
+        
+        .pricing-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #f1f5f9;
+        }
+        
+        .price {
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin: 1.5rem 0;
+            color: #60a5fa;
+        }
+        
+        .price span {
+            font-size: 1rem;
+            color: #94a3b8;
+        }
+        
+        .pricing-features {
+            list-style: none;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .pricing-features li {
+            padding: 10px 0;
+            color: #cbd5e1;
+            border-bottom: 1px solid #334155;
+        }
+        
+        .pricing-features li:last-child {
+            border-bottom: none;
+        }
+        
+        .pricing-features li::before {
+            content: '✓';
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        /* Section contact */
+        .contact {
+            padding: 4rem 0;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .contact-info {
+            background: rgba(30, 41, 59, 0.7);
+            border-radius: 12px;
+            padding: 2.5rem;
+            border: 1px solid #334155;
+        }
+        
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.8rem;
+            color: #f1f5f9;
+        }
+        
+        .contact-method {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.8rem;
+            padding: 1.2rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        
+        .contact-method:hover {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid #3b82f6;
+        }
+        
+        .contact-icon {
+            font-size: 1.8rem;
+            margin-right: 1.2rem;
+            min-width: 50px;
+            text-align: center;
+        }
+        
+        .contact-details h4 {
+            color: #f1f5f9;
+            margin-bottom: 5px;
+        }
+        
+        .contact-details a {
+            color: #60a5fa;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+        
+        .contact-details a:hover {
+            color: #8b5cf6;
+            text-decoration: underline;
+        }
+        
+        /* Section paiement */
+        .payment {
+            padding: 3rem 0;
+            background: rgba(15, 23, 42, 0.7);
+            border-radius: 20px;
+            margin: 3rem auto;
+            max-width: 1100px;
+        }
+        
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+        
+        .payment-method {
+            background: rgba(30, 41, 59, 0.9);
+            border-radius: 10px;
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            border: 1px solid #334155;
+            min-width: 200px;
+            flex-direction: column;
+            text-align: center;
+        }
+        
+        .payment-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Pied de page */
+        footer {
+            background-color: #0a101f;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid #334155;
+        }
+        
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-tagline {
+            color: #94a3b8;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .copyright {
+            margin-top: 2rem;
+            color: #64748b;
+            font-size: 0.9rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #334155;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            body {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 1rem;
+            }
+            
+            .main-content {
+                margin-left: 0;
+                width: 100%;
+            }
+            
+            .sidebar nav ul {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .sidebar nav li {
+                margin-bottom: 0;
+            }
+            
+            .logo {
+                margin-bottom: 1.5rem;
+            }
+            
+            .pricing-card.popular {
+                transform: none;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-tagline {
+                font-size: 1.1rem;
+            }
+            
+            .btn-container {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-whatsapp {
+                margin-left: 0;
+            }
+            
+            .payment-method {
+                min-width: 150px;
+            }
+        }
+        
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Menu latéral -->
+    <aside class="sidebar">
+        <div class="logo">
+            <div class="logo-text">Tom Authentique 74</div>
+            <div class="logo-subtitle">Expert en Informatique & Abonnements Premium</div>
+        </div>
+        
+        <nav>
+            <ul>
+                <li><a href="#accueil" class="active">
+                    <span class="nav-icon">🏠</span>
+                    <span>Accueil</span>
+                </a></li>
+                <li><a href="#services">
+                    <span class="nav-icon">🛠️</span>
+                    <span>Services</span>
+                </a></li>
+                <li><a href="#tarifs">
+                    <span class="nav-icon">💰</span>
+                    <span>Tarifs IPTV</span>
+                </a></li>
+                <li><a href="#paiement">
+                    <span class="nav-icon">💳</span>
+                    <span>Paiement</span>
+                </a></li>
+                <li><a href="#contact">
+                    <span class="nav-icon">📞</span>
+                    <span>Contact</span>
+                </a></li>
+            </ul>
+        </nav>
+        
+        <div style="margin-top: 3rem; padding: 1rem; background: rgba(59, 130, 246, 0.1); border-radius: 10px; border: 1px solid rgba(59, 130, 246, 0.3);">
+            <h4 style="color: #60a5fa; margin-bottom: 10px; font-size: 1rem;">💡 Support Rapide</h4>
+            <p style="font-size: 0.8rem; color: #cbd5e1;">Problème technique ? Je réponds en moins de 30 minutes !</p>
+        </div>
+    </aside>
+
+    <!-- Contenu principal -->
+    <main class="main-content">
+        <!-- En-tête fixe -->
+        <header class="main-header">
+            <div class="container">
+                <div class="header-contact">
+                    <a href="https://wa.me/70746832" class="contact-cta" target="_blank">
+                        <span>📱</span>
+                        <span>Commander sur WhatsApp</span>
+                    </a>
+                    <div style="color: #cbd5e1; font-weight: 600;">
+                        📧 Email: <a href="mailto:Tomfiacre109@gmail.com" style="color: #60a5fa; text-decoration: none;">Tomfiacre109@gmail.com</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Bannière d'accueil -->
+        <section class="hero" id="accueil">
+            <div class="container hero-content">
+                <h1>Tom Authentique 74</h1>
+                <p class="hero-tagline">Expert en informatique spécialisé dans les <span class="highlight">abonnements IPTV</span> et les <span class="highlight">applications premium à vie</span>. Accédez à Netflix, Amazon Prime, Spotify et plus encore à des prix imbattables.</p>
+                <div class="btn-container">
+                    <a href="#tarifs" class="btn">Voir les tarifs IPTV</a>
+                    <a href="https://wa.me/70746832" class="btn btn-whatsapp" target="_blank">Commander sur WhatsApp</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section services -->
+        <section class="container services" id="services">
+            <div class="section-title">
+                <h2>Mes Services</h2>
+                <p>Je propose des solutions numériques premium pour votre divertissement et productivité</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card fade-in">
+                    <div class="service-icon">📺</div>
+                    <h3>Abonnements IPTV</h3>
+                    <p>Accédez à des milliers de chaînes TV du monde entier, y compris les chaînes sportives, films, séries et plus encore.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎬</div>
+                    <h3>Netflix Premium</h3>
+                    <p>Comptes Netflix Premium partagés ou individuels avec garantie de longévité et support technique.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">🎵</div>
+                    <h3>Spotify Premium</h3>
+                    <p>Écoutez de la musique sans publicités, téléchargez vos morceaux et profitez de toutes les fonctionnalités premium.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">📦</div>
+                    <h3>Amazon Prime</h3>
+                    <p>Accédez aux films et séries Amazon Prime, ainsi qu'aux avantages de livraison gratuite.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">📱</div>
+                    <h3>Applications Premium</h3>
+                    <p>Applications modifiées premium à vie : YouTube Premium, Photoshop, applications de montage vidéo et plus encore.</p>
+                </div>
+                
+                <div class="service-card fade-in">
+                    <div class="service-icon">🔧</div>
+                    <h3>Support Expert</h3>
+                    <p>Configuration, dépannage et support technique pour tous vos services numériques.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section tarifs IPTV -->
+        <section class="container pricing" id="tarifs">
+            <div class="section-title">
+                <h2>Tarifs des Abonnements IPTV</h2>
+                <p>Choisissez la formule qui correspond à vos besoins de streaming</p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <h3>1 Mois</h3>
+                    <div class="price">5€<span> / mois</span></div>
+                    <ul class="pricing-features">
+                        <li>+10 000 Chaînes</li>
+                        <li>+50 000 VOD & Séries</li>
+                        <li>Chaînes Full HD/4K</li>
+                        <li>Support 24/7</li>
+                        <li>Application incluse</li>
+                    </ul>
+                    <a href="https://wa.me/70746832?text=Bonjour,%20je%20suis%20intéressé%20par%20l'abonnement%20IPTV%201%20Mois%20à%205€" class="btn" target="_blank">Commander</a>
+                </div>
+                
+                <div class="pricing-card popular">
+                    <h3>3 Mois</h3>
+                    <div class="price">15€<span> / 5€ par mois</span></div>
+                    <ul class="pricing-features">
+                        <li>+10 000 Chaînes</li>
+                        <li>+50 000 VOD & Séries</li>
+                        <li>Chaînes Full HD/4K</li>
+                        <li>Support 24/7</li>
+                        <li>Application incluse</li>
+                        <li>Économie de 45%</li>
+                    </ul>
+                    <a href="https://wa.me/70746832?text=Bonjour,%20je%20suis%20intéressé%20par%20l'abonnement%20IPTV%203%20Mois%20à%2015€" class="btn" target="_blank">Commander</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>6 Mois</h3>
+                    <div class="price">30€<span> / 5€ par mois</span></div>
+                    <ul class="pricing-features">
+                        <li>+10 000 Chaînes</li>
+                        <li>+50 000 VOD & Séries</li>
+                        <li>Chaînes Full HD/4K</li>
+                        <li>Support 24/7</li>
+                        <li>Application incluse</li>
+                        <li>Économie de 50%</li>
+                    </ul>
+                    <a href="https://wa.me/70746832?text=Bonjour,%20je%20suis%20intéressé%20par%20l'abonnement%20IPTV%206%20Mois%20à%2030€" class="btn" target="_blank">Commander</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <h3>1 An</h3>
+                    <div class="price">60€<span> / 5€ par mois</span></div>
+                    <ul class="pricing-features">
+                        <li>+10 000 Chaînes</li>
+                        <li>+50 000 VOD & Séries</li>
+                        <li>Chaînes Full HD/4K</li>
+                        <li>Support 24/7</li>
+                        <li>Application incluse</li>
+                        <li>Économie de 60%</li>
+                        <li>Guide EPG inclus</li>
+                    </ul>
+                    <a href="https://wa.me/70746832?text=Bonjour,%20je%20suis%20intéressé%20par%20l'abonnement%20IPTV%201%20An%20à%2060€" class="btn" target="_blank">Commander</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section moyens de paiement -->
+        <section class="container payment" id="paiement">
+            <div class="section-title">
+                <h2>Moyens de Paiement Acceptés</h2>
+                <p>Options sécurisées pour votre commande</p>
+            </div>
+            
+            <div class="payment-methods">
+                <div class="payment-method">
+                    <div class="payment-icon">📱</div>
+                    <div>
+                        <h4>Mobile Money</h4>
+                        <p>Paiement par mobile</p>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 5px;">Flooter, MTN Money, etc.</p>
+                    </div>
+                </div>
+                
+                <div class="payment-method">
+                    <div class="payment-icon">💳</div>
+                    <div>
+                        <h4>Carte Bancaire</h4>
+                        <p>Visa, Mastercard</p>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 5px;">Via PayPal sécurisé</p>
+                    </div>
+                </div>
+                
+                <div class="payment-method">
+                    <div class="payment-icon">🤝</div>
+                    <div>
+                        <h4>PayPal</h4>
+                        <p>Paiement sécurisé</p>
+                        <p style="font-size: 0.9rem; color: #94a3b8; margin-top: 5px;">Compte PayPal personnel</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 2rem; color: #94a3b8; font-size: 0.9rem;">
+                <p>🔐 Tous les paiements sont sécurisés et cryptés</p>
+                <p>⚡ Activation immédiate après paiement</p>
+            </div>
+        </section>
+
+        <!-- Section contact -->
+        <section class="container contact" id="contact">
+            <div class="section-title">
+                <h2>Contactez-moi</h2>
+                <p>Commandez votre abonnement ou posez vos questions</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Informations de contact</h3>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>WhatsApp 1</h4>
+                            <a href="https://wa.me/70746832" target="_blank">+70746832</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-details">
+                            <h4>WhatsApp 2</h4>
+                            <a href="https://wa.me/96163583" target="_blank">+96 16 35 83</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">✉️</div>
+                        <div class="contact-details">
+                            <h4>Email</h4>
+                            <a href="mailto:Tomfiacre109@gmail.com">Tomfiacre109@gmail.com</a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">🕒</div>
+                        <div class="contact-details">
+                            <h4>Disponibilité</h4>
+                            <p>Lundi - Dimanche: 9h - 22h</p>
+                            <p>Réponse sous 30 minutes</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-info">
+                    <h3>Processus de commande</h3>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">1️⃣</div>
+                        <div class="contact-details">
+                            <h4>Étape 1: Contact</h4>
+                            <p>Contactez-moi via WhatsApp ou email pour préciser votre commande</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">2️⃣</div>
+                        <div class="contact-details">
+                            <h4>Étape 2: Paiement</h4>
+                            <p>Choisissez entre Mobile Money ou Carte Bancaire/PayPal</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">3️⃣</div>
+                        <div class="contact-details">
+                            <h4>Étape 3: Activation</h4>
+                            <p>Recevez vos identifiants et guide d'installation sous 15 minutes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-method">
+                        <div class="contact-icon">4️⃣</div>
+                        <div class="contact-details">
+                            <h4>Étape 4: Support</h4>
+                            <p>Bénéficiez d'un support technique gratuit pendant toute la durée de votre abonnement</p>
+                        </div>
+                    </div>
+                    
+                    <a href="https://wa.me/70746832?text=Bonjour%20Tom,%20je%20suis%20intéressé%20par%20vos%20services.%20Pouvez-vous%20m'en%20dire%20plus%20?" class="btn" target="_blank" style="width: 100%; text-align: center; margin-top: 1rem;">Démarrer une conversation WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">Tom Authentique 74</div>
+            <p class="footer-tagline">Expert en informatique spécialisé dans les abonnements IPTV et applications premium à vie. Qualité garantie avec support technique inclus.</p>
+            
+            <div class="copyright">
+                &copy; 2023 Tom Authentique 74. Tous droits réservés.<br>
+                <small>Les logos Netflix, Amazon, Spotify et autres sont des marques déposées de leurs propriétaires respectifs. Ce service fournit un accès légal à du contenu sous licence.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Fonction pour gérer la navigation active
+        document.addEventListener('DOMContentLoaded', function() {
+            // Ajouter un indicateur visuel pour la section active
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.sidebar nav a');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (scrollY >= (sectionTop - 200)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Animation au défilement
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const fadeOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const fadeObserver = new IntersectionObserver(function(entries, fadeObserver) {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('appear');
+                    fadeObserver.unobserve(entry.target);
+                });
+            }, fadeOptions);
+            
+            fadeElements.forEach(element => {
+                fadeObserver.observe(element);
+            });
+            
+            // Messages WhatsApp pré-remplis
+            const whatsappButtons = document.querySelectorAll('a[href*="wa.me"]');
+            whatsappButtons.forEach(button => {
+                if (!button.getAttribute('href').includes('text=')) {
+                    button.setAttribute('href', button.getAttribute('href') + '?text=Bonjour Tom, je suis intéressé par vos services. Pouvez-vous m\'en dire plus ?');
+                }
+            });
+            
+            // Smooth scroll pour les liens d'ancrage
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom Authentique 74 - Expert IPTV & Premium</title>
+    <style>
+        /* --- Garde ton CSS actuel ici (je l'ai optimisé pour les tarifs) --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #0f172a; color: #f1f5f9; line-height: 1.6; display: flex; min-height: 100vh; }
+        .sidebar { width: 250px; background: rgba(15, 23, 42, 0.95); padding: 2rem 1rem; position: fixed; height: 100vh; border-right: 2px solid #3b82f6; }
+        .logo-text { font-size: 1.5rem; font-weight: 800; background: linear-gradient(90deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; color: transparent; text-align: center; margin-bottom: 2rem; }
+        .sidebar nav a { color: #cbd5e1; text-decoration: none; padding: 12px; display: block; border-radius: 8px; transition: 0.3s; }
+        .sidebar nav a:hover { background: #3b82f6; color: white; }
+        .main-content { flex: 1; margin-left: 250px; padding-bottom: 50px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        .hero { text-align: center; padding: 80px 20px; background: radial-gradient(circle, #1e293b 0%, #0f172a 100%); }
+        .btn { display: inline-block; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: 700; margin: 10px; transition: 0.3s; }
+        .btn-blue { background: #3b82f6; color: white; }
+        .btn-whatsapp { background: #25D366; color: white; }
+        
+        /* Grilles */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 40px; }
+        .card { background: #1e293b; padding: 30px; border-radius: 15px; border: 1px solid #334155; text-align: center; transition: 0.3s; }
+        .card:hover { border-color: #3b82f6; transform: translateY(-5px); }
+        .price { font-size: 2.5rem; font-weight: 800; color: #60a5fa; margin: 15px 0; }
+        .price span { font-size: 1rem; color: #94a3b8; }
+        ul { list-style: none; margin: 20px 0; padding: 0; }
+        li { margin-bottom: 10px; color: #cbd5e1; }
+        li::before { content: "✓ "; color: #10b981; }
+
+        @media (max-width: 992px) { .sidebar { display: none; } .main-content { margin-left: 0; } }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-text">Tom Authentique 74</div>
+        <nav>
+            <a href="#accueil">🏠 Accueil</a>
+            <a href="#iptv">📺 Tarifs IPTV</a>
+            <a href="#apps">📱 Applis Premium</a>
+            <a href="#paiement">💳 Paiement</a>
+            <a href="https://wa.me/70746832">💬 Contact WhatsApp</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero" id="accueil">
+            <h1>Libérez votre Divertissement 🚀</h1>
+            <p>Abonnements IPTV Haute Qualité et Applications Premium à vie.</p>
+            <a href="#iptv" class="btn btn-blue">Voir les Tarifs</a>
+            <a href="https://wa.me/70746832" class="btn btn-whatsapp">Commander via WhatsApp</a>
+        </section>
+
+        <section class="container" id="iptv">
+            <h2 style="text-align: center; font-size: 2rem;">📺 Nos Packs IPTV</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Pack 3 Mois</h3>
+                    <div class="price">15€</div>
+                    <ul>
+                        <li>+15 000 Chaînes TV</li>
+                        <li>+50 000 VOD (Films/Séries)</li>
+                        <li>Qualité 4K / Full HD</li>
+                        <li>Support 7j/7</li>
+                    </ul>
+                    <a href="https://wa.me/70746832" class="btn btn-blue">Prendre ce pack</a>
+                </div>
+                <div class="card" style="border-color: #8b5cf6; position: relative;">
+                    <span style="position: absolute; top: 10px; right: 10px; background: #8b5cf6; padding: 2px 10px; border-radius: 5px; font-size: 0.8rem;">BEST-SELLER</span>
+                    <h3>Pack 12 Mois</h3>
+                    <div class="price">45€ <span>/an</span></div>
+                    <ul>
+                        <li>Tout le contenu Premium</li>
+                        <li>Chaînes Sport & Foot</li>
+                        <li>Mises à jour automatiques</li>
+                        <li>Stable & Sans bug</li>
+                    </ul>
+                    <a href="https://wa.me/70746832" class="btn btn-blue">Prendre ce pack</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="apps">
+            <h2 style="text-align: center; font-size: 2rem;">📱 Applications Premium</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Netflix</h3>
+                    <p>Compte Premium UHD 4K</p>
+                    <div class="price">5€ <span>/mois</span></div>
+                    <a href="https://wa.me/70746832" class="btn btn-whatsapp">Acheter</a>
+                </div>
+                <div class="card">
+                    <h3>Spotify</h3>
+                    <p>Premium à vie (Lifetime)</p>
+                    <div class="price">15€</div>
+                    <a href="https://wa.me/70746832" class="btn btn-whatsapp">Acheter</a>
+                </div>
+                <div class="card">
+                    <h3>YouTube Premium</h3>
+                    <p>Zéro publicité + Music</p>
+                    <div class="price">10€ <span>/an</span></div>
+                    <a href="https://wa.me/70746832" class="btn btn-whatsapp">Acheter</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="paiement" style="text-align: center; margin-top: 50px;">
+            <div class="card" style="background: rgba(59, 130, 246, 0.1);">
+                <h2>💳 Moyens de Paiement</h2>
+                <p style="margin-top: 10px;">Nous acceptons : <b>Orange Money, MTN Mobile Money, PayPal, et Cryptos.</b></p>
+                <p><i>Livraison immédiate après confirmation du paiement.</i></p>
+            </div>
+        </section>
+
+        <footer style="text-align: center; padding: 40px; color: #64748b; font-size: 0.9rem;">
+            &copy; 2024 Tom Authentique 74 - Tous droits réservés.
+        </footer>
+    </main>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tom Authentique 74 - Expert IPTV & Premium</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: #0f172a; color: #f1f5f9; line-height: 1.6; display: flex; min-height: 100vh; flex-direction: column; }
+        
+        .sidebar { width: 250px; background: rgba(15, 23, 42, 0.95); padding: 2rem 1rem; position: fixed; height: 100vh; border-right: 2px solid #3b82f6; z-index: 100; }
+        .logo-text { font-size: 1.5rem; font-weight: 800; background: linear-gradient(90deg, #3b82f6, #8b5cf6); -webkit-background-clip: text; color: transparent; text-align: center; margin-bottom: 2rem; }
+        .sidebar nav a { color: #cbd5e1; text-decoration: none; padding: 12px; display: block; border-radius: 8px; transition: 0.3s; }
+        .sidebar nav a:hover { background: #3b82f6; color: white; }
+        
+        .main-content { flex: 1; margin-left: 250px; }
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+        
+        .hero { text-align: center; padding: 80px 20px; background: radial-gradient(circle, #1e293b 0%, #0f172a 100%); }
+        .btn { display: inline-block; padding: 12px 25px; border-radius: 8px; text-decoration: none; font-weight: 700; margin: 10px; transition: 0.3s; border: none; cursor: pointer; }
+        .btn-blue { background: #3b82f6; color: white; }
+        .btn-whatsapp { background: #25D366; color: white; }
+        .btn-test { background: #e74c3c; color: white; border: 2px solid #c0392b; animation: pulse 2s infinite; }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0.7); }
+            70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(231, 76, 60, 0); }
+            100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(231, 76, 60, 0); }
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 40px; }
+        .card { background: #1e293b; padding: 30px; border-radius: 15px; border: 1px solid #334155; text-align: center; }
+        .price { font-size: 2.5rem; font-weight: 800; color: #60a5fa; margin: 15px 0; }
+        .logo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 20px; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; align-items: center; }
+        .logo-grid img { width: 100%; max-width: 80px; filter: grayscale(20%); transition: 0.3s; }
+        .logo-grid img:hover { filter: grayscale(0%); }
+
+        @media (max-width: 992px) { .sidebar { display: none; } .main-content { margin-left: 0; } }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-text">Tom Authentique 74</div>
+        <nav>
+            <a href="#accueil">🏠 Accueil</a>
+            <a href="#iptv">📺 Tarifs IPTV</a>
+            <a href="#apps">📱 Applis Premium</a>
+            <a href="#paiement">💳 Paiement</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+        <section class="hero" id="accueil">
+            <h1>Libérez votre Divertissement 🚀</h1>
+            <p>IPTV Haute Qualité & Applications Premium à vie.</p>
+            <div style="margin: 20px 0;">
+                <a href="https://wa.me/70746832?text=Bonjour, je souhaite un test gratuit 24h" class="btn btn-test">🎁 TEST GRATUIT 24H</a>
+            </div>
+            <a href="#iptv" class="btn btn-blue">Voir les Tarifs</a>
+        </section>
+
+        <section class="container">
+            <h2 style="text-align:center; margin-bottom:20px;">💎 Chaînes Incluses</h2>
+            <div class="logo-grid">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Canal%2B_2009.svg/320px-Canal%2B_2009.svg.png" style="filter: invert(1);">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/BeIN_Sports_logo.svg/320px-BeIN_Sports_logo.svg.png">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/08/Netflix_2015_logo.svg/320px-Netflix_2015_logo.svg.png">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Disney%2B_logo.svg/320px-Disney%2B_logo.svg.png" style="filter: invert(1);">
+                <img src="https://upload.wikimedia.org/wikipedia/fr/thumb/a/a9/RMC_Sport_logo_2018.svg/320px-RMC_Sport_logo_2018.svg.png">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f1/Prime_Video_Logo.svg/320px-Prime_Video_Logo.svg.png">
+            </div>
+        </section>
+
+        <section class="container" id="iptv">
+            <h2 style="text-align: center;">📺 Tarifs IPTV</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>3 MOIS</h3>
+                    <div class="price">15€</div>
+                    <a href="https://wa.me/70746832" class="btn btn-whatsapp">Acheter</a>
+                </div>
+                <div class="card" style="border-color: #8b5cf6;">
+                    <h3>12 MOIS</h3>
+                    <div class="price">45€</div>
+                    <a href="https://wa.me/70746832" class="btn btn-whatsapp">Acheter</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="container" id="paiement" style="text-align: center;">
+            <div class="card" style="background: rgba(59, 130, 246, 0.1);">
+                <h3>💳 Paiement sécurisé</h3>
+                <p>Orange Money, MTN, PayPal, Crypto</p>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
